@@ -1,0 +1,18 @@
+[build-system]
+requires=["setuptools"]
+build-backend="setuptools.build_meta"
+[project]
+name="autodesign"
+version="0.3.2"
+requires-python=">=3.11"
+dependencies=["pydantic>=2,<3","pymupdf","shapely>=2","pillow","ezdxf"]
+[project.scripts]
+autodesign="autodesign.cli:main"
+[tool.setuptools]
+packages=["autodesign"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F"]
+
+[project.optional-dependencies]
+live = ["mcp==1.30.0","numpy","imageio-ffmpeg==0.8.2"]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AutoDesign 3D 多领域设计"
+  short_description: "建筑与室内、办公商业、景观展陈、产品和家具的 Blender 参数化设计与按需出图"
+  default_prompt: "使用 $auto-design，根据我的尺寸、用途和风格选择建模方式，复核后生成三维方案和我需要的图件。"

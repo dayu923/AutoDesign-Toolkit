@@ -1,0 +1,359 @@
+{
+  "$defs": {
+    "Component": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9]{0,19}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "shape": {
+          "default": "box",
+          "enum": [
+            "box",
+            "cylinder",
+            "sphere"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "material": {
+          "enum": [
+            "oak",
+            "trim",
+            "accent",
+            "ceramic",
+            "glass",
+            "linen",
+            "stone",
+            "green",
+            "wall",
+            "metal",
+            "water"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "bounds": {
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bounds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "material",
+        "bounds"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "Module": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "desk",
+            "dining",
+            "shelf",
+            "plinth",
+            "tree",
+            "pond",
+            "bench",
+            "counter",
+            "pergola"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "center": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Center",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "center"
+      ],
+      "title": "Module",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "enum": [
+        "office",
+        "retail",
+        "restaurant",
+        "landscape",
+        "exhibition",
+        "product",
+        "furniture"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "size": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      ],
+      "title": "Size",
+      "type": "array"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kind"
+    },
+    "style": {
+      "default": "natural",
+      "enum": [
+        "natural",
+        "industrial",
+        "gallery",
+        "warm"
+      ],
+      "title": "Style",
+      "type": "string"
+    },
+    "accent": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-fA-F]{6}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accent"
+    },
+    "count": {
+      "anyOf": [
+        {
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Count"
+    },
+    "columns": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Columns"
+    },
+    "aisle": {
+      "default": 800,
+      "maximum": 5000,
+      "minimum": 0,
+      "title": "Aisle",
+      "type": "integer"
+    },
+    "positions": {
+      "anyOf": [
+        {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Positions"
+    },
+    "modules": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Module"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Modules"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "maxItems": 300,
+      "title": "Components",
+      "type": "array"
+    },
+    "views": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "layout",
+              "axon",
+              "hero",
+              "front",
+              "side",
+              "detail",
+              "night"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Views"
+    },
+    "limit": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Limit"
+    },
+    "focus": {
+      "anyOf": [
+        {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Focus"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "domain",
+    "project_id",
+    "size"
+  ],
+  "title": "Concept",
+  "type": "object"
+}

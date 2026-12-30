@@ -1,0 +1,188 @@
+[
+  {
+    "domain": "office",
+    "project_id": "联合办公",
+    "size": [
+      9600,
+      7600,
+      3200
+    ],
+    "count": 6,
+    "columns": 3,
+    "aisle": 900
+  },
+  {
+    "domain": "retail",
+    "project_id": "生活方式店",
+    "size": [
+      8000,
+      6800,
+      3100
+    ],
+    "count": 4,
+    "style": "industrial"
+  },
+  {
+    "domain": "restaurant",
+    "project_id": "双人餐厅",
+    "size": [
+      9500,
+      7900,
+      3500
+    ],
+    "count": 6,
+    "columns": 3,
+    "style": "warm"
+  },
+  {
+    "domain": "landscape",
+    "project_id": "水景庭院",
+    "size": [
+      9600,
+      8200,
+      3500
+    ],
+    "aisle": 700,
+    "modules": [
+      {
+        "kind": "pond",
+        "center": [
+          2250,
+          2300
+        ]
+      },
+      {
+        "kind": "bench",
+        "center": [
+          5400,
+          2200
+        ]
+      },
+      {
+        "kind": "tree",
+        "center": [
+          8200,
+          1700
+        ]
+      },
+      {
+        "kind": "pergola",
+        "center": [
+          2250,
+          5450
+        ]
+      },
+      {
+        "kind": "tree",
+        "center": [
+          5400,
+          5300
+        ]
+      },
+      {
+        "kind": "tree",
+        "center": [
+          8100,
+          4900
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "exhibition",
+    "project_id": "展位",
+    "size": [
+      6000,
+      5500,
+      3600
+    ],
+    "style": "gallery",
+    "positions": [
+      [
+        1500,
+        1800
+      ],
+      [
+        4400,
+        1800
+      ],
+      [
+        3000,
+        3600
+      ]
+    ]
+  },
+  {
+    "domain": "product",
+    "project_id": "蘑菇台灯",
+    "size": [
+      320,
+      320,
+      450
+    ],
+    "kind": "lamp",
+    "accent": "C75D32"
+  },
+  {
+    "domain": "furniture",
+    "project_id": "橡木餐椅",
+    "size": [
+      530,
+      550,
+      840
+    ],
+    "kind": "chair"
+  },
+  {
+    "domain": "retail",
+    "project_id": "快闪店",
+    "style": "gallery",
+    "size": [
+      8100,
+      7400,
+      3600
+    ],
+    "modules": [
+      {
+        "kind": "counter",
+        "center": [
+          1800,
+          1800
+        ]
+      },
+      {
+        "kind": "shelf",
+        "center": [
+          4200,
+          1650
+        ]
+      },
+      {
+        "kind": "shelf",
+        "center": [
+          6500,
+          1650
+        ]
+      },
+      {
+        "kind": "plinth",
+        "center": [
+          2200,
+          4250
+        ]
+      },
+      {
+        "kind": "bench",
+        "center": [
+          5150,
+          4200
+        ]
+      }
+    ],
+    "views": [
+      "layout",
+      "hero",
+      "detail"
+    ]
+  }
+]

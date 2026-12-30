@@ -1,0 +1,355 @@
+{
+  "$defs": {
+    "Floor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "size": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            }
+          ],
+          "title": "Size",
+          "type": "array"
+        },
+        "height": {
+          "maximum": 6000,
+          "minimum": 2700,
+          "title": "Height",
+          "type": "integer"
+        },
+        "elevation": {
+          "default": 0,
+          "title": "Elevation",
+          "type": "integer"
+        },
+        "rear": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rear"
+        },
+        "openings": {
+          "items": {
+            "$ref": "#/$defs/Opening"
+          },
+          "title": "Openings",
+          "type": "array"
+        },
+        "spaces": {
+          "items": {
+            "$ref": "#/$defs/Space"
+          },
+          "title": "Spaces",
+          "type": "array"
+        },
+        "holes": {
+          "default": [],
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Holes",
+          "type": "array"
+        },
+        "walls": {
+          "items": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Walls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "size",
+        "height",
+        "openings",
+        "spaces",
+        "walls"
+      ],
+      "title": "Floor",
+      "type": "object"
+    },
+    "Opening": {
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "enum": [
+            "window",
+            "door",
+            "gate"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        {
+          "title": "X",
+          "type": "integer"
+        },
+        {
+          "title": "Y",
+          "type": "integer"
+        },
+        {
+          "title": "X",
+          "type": "integer"
+        },
+        {
+          "title": "Y",
+          "type": "integer"
+        }
+      ],
+      "type": "array"
+    },
+    "Space": {
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "title": "Id",
+          "type": "string"
+        },
+        {
+          "title": "X",
+          "type": "integer"
+        },
+        {
+          "title": "Y",
+          "type": "integer"
+        },
+        {
+          "title": "X",
+          "type": "integer"
+        },
+        {
+          "title": "Y",
+          "type": "integer"
+        }
+      ],
+      "type": "array"
+    },
+    "Stair": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "title": "Lower",
+          "type": "string"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "string"
+        },
+        "start": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Start",
+          "type": "array"
+        },
+        "runs": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Runs"
+        },
+        "rise": {
+          "exclusiveMinimum": 0,
+          "title": "Rise",
+          "type": "number"
+        },
+        "going": {
+          "exclusiveMinimum": 0,
+          "title": "Going",
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "extra": {
+          "minimum": 0,
+          "title": "Extra",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "start",
+        "runs",
+        "rise",
+        "going",
+        "width",
+        "extra"
+      ],
+      "title": "Stair",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "units": {
+      "const": "mm",
+      "default": "mm",
+      "title": "Units",
+      "type": "string"
+    },
+    "coordinate_system": {
+      "const": "front-left,+x right,+y rear",
+      "default": "front-left,+x right,+y rear",
+      "title": "Coordinate System",
+      "type": "string"
+    },
+    "orientation": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Orientation"
+    },
+    "floors": {
+      "items": {
+        "$ref": "#/$defs/Floor"
+      },
+      "minItems": 1,
+      "title": "Floors",
+      "type": "array"
+    },
+    "stairs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Stair"
+      },
+      "title": "Stairs",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "floors",
+    "assumptions"
+  ],
+  "title": "Building",
+  "type": "object"
+}

@@ -1,105 +1,127 @@
-# AutoDesign Toolkit 0.1.0
+# AutoDesign 3D
 
-## SkillPay 买断版快速开始
+本地多领域概念建模工具，支持住宅建筑与室内、办公商业、庭院展陈、产品与家具。Python 负责图纸、参数、几何拆分与验收。Blender 4.5 后台使用 Cycles，生成可编辑对象和 GLB。无需在线模型或 API key。
 
-适用于 Apple Silicon Mac、可运行本地命令的 Agent 与可写的独立安装目录。工具按 AGPLv3 开源销售，独立 GPL 组件及再分发权见 [许可说明](docs/NOTICE.md)。购买不含商业 CAD、第三方付费服务或云端算力。请勿将图纸放入安装目录。
+## 从源码安装
 
-在本机准备 Python 3、uv、Xcode Command Line Tools 和含头文件的 LibreDWG 0.15。首次安装需要网络、磁盘空间和编译权限。检查脚本并允许下载依赖后，在新解压的根目录运行：
+克隆仓库后，在仓库根目录使用 Python 3.12 运行 `python3 install_skill.py --project /目标项目路径`，将 Skill 安装到目标项目的 `.agents/skills/auto-design`。安装器会保留已有的同名目录。也可运行 `python3 release.py` 生成宿主可安装的 Skill ZIP。GitHub 的源码 ZIP 需要先解压再执行上述步骤。
+
+## 直接调用
+
+在支持本地脚本的 Agent 中安装 Skill 后，附上图纸并输入 `$auto-design 帮我复核这份住宅平面图，通过后用 Blender 建模`。仅下载了 ZIP 时，请让宿主安装这个本地 Skill，或将其解压到独立的 `~/.agents/skills/auto-design/`，确保 SKILL.md 位于这一层。不要覆盖同名工具。仅下载文件不会触发执行。
+
+首次调用按需准备 uv 0.12.6、Python 3.12 和 uv.lock 中的依赖。复核平面无需 Blender。首次建模或 doctor 优先使用 BLENDER 指定的程序、已安装的便携版本、本仓库 Blender、系统应用或 PATH 中的 Blender 4.5。缺少时从 Blender 官网下载并验证 4.5.3。自动安装到用户目录，不写系统应用目录。请允许宿主访问网络、写入用户目录和运行本地程序。下载过程中无需发送图纸。
+
+macOS 与 Linux 使用 ~/.local/share/auto-design-3d，Windows 使用 %LOCALAPPDATA%/AutoDesign-3D。uv 另有自己的缓存及 Python 目录。重试同一命令可继续复用已准备好的环境。macOS Apple 芯片已实测，另有 macOS Intel、Windows x64 和 Linux x64（glibc）入口，未做对应设备实测。Linux 中文图表需要 Noto Sans CJK 或通过 AUTODESIGN_FONT 指向本地中文字体。Windows 若系统阻止脚本执行，请联系设备管理员，勿关闭安全策略。
+
+保留 input 原件，请将客户项目放在 Skill 目录以外。命令在本机处理文件，宿主对话和附件如何传输取决于所选 Agent。
+
+## 每个项目只保存一个成果文件夹
+
+默认保存至 `~/AutoDesign作品/项目名 - 概念稿/`。预览版标作“预览”。同名自动加 (2)、(3)，不覆盖旧版本。直接告诉 Agent 希望保存的位置即可。只需带走这个文件夹，内含按需求选择的图纸及可选图册、模型、视频。无需保存日志、JSON 或重复压缩包。概念稿仍需人工复核。
+
+新任务由 Agent 调用 `begin` 创建独立临时目录，返回 project。只在其 input 放副本。依次完成复核、`run --preset standard` 和 `finish`，每次都传 `--project` 和返回的路径。图册和模型在 run 时加 `--pdf`、`--edit`。录制完成后在 finish 时加 `--video`。用 `finish --output` 指定成果父目录。完成时校验文件内容，成功后清理一次性项目，包括输入副本。保留参数以供后续修改请用 `finish --keep-work`。中断、失败或阻塞时可用原路径重试。已有工程不会被清理。不要把唯一原件或无关文件放入临时目录。
+
+## V0.3.2 日光、环境与图纸方向
+
+住宅、室内、立面、办公、商铺、餐饮、庭院、展陈、产品与家具共用材质和前台绘制逻辑。表面按材质设置粗糙度、金属度、清漆和织物光泽。实时视口使用材质预览、短距离环境遮蔽和纹理。实时视口使用场景灯光和场景世界，关闭阴影抖动。住宅分层建模时保留近处明暗，进入外观阶段后启用日光投影。建筑周围自动呈现铺地、草坪和远景过渡。庭院草地和树冠使用独立材质，草叶细节通过程序纹理和凹凸表现。画面仍取决于输入几何和材质，简单体块不会自动变成雕塑。若显卡性能有限，可在启动前设置环境变量 AUTODESIGN_VIEWPORT=solid 使用轻量模式。
+
+可编辑模型默认使用 AgX 和 Cycles 降噪，视口采样上限为 64，手动渲染上限为 256，批量出图按所选预设执行。macOS 检测到可用 Metal 设备时优先使用 GPU。Skill 不改写用户的 Blender 全局偏好。
+
+PDF 中的毫米数以墙体外包左上角为原点，X 向右、Y 向下。模型、导出与前台在转换到 Blender 世界坐标时将 Y 取负，仍按原图数字填写家具、楼梯、洞口和相机。读取 PDF 时计入页面旋转。平面、轴测与实时建模保持图纸左右关系。入口外观从室外面向建筑，核对左右请使用平面图。若来源坐标或相机方向检查失败，先核实图纸与 cameras.json，再重新运行。常规手工 building.json 和其他领域保留原坐标。升级后旧 PDF 项目重新 run 和录制，以更新模型、渲染与实录。
+
+## V0.3 多领域设计
+
+用自然语言说明用途、尺寸、约束及想看的视角。Agent 负责把需求整理为任务参数。住宅按下节准备平面，其他领域可直接在独立项目目录写 brief.json。可从 examples/concepts.json 取一个对象，完整字段见 schemas/Concept.json。下列例子会输出工位布局和轴测图。
+
+```json
+{"project_id":"创意工作室","domain":"office","size":[9600,7600,3200],"style":"natural","count":6,"columns":3,"aisle":900,"views":["layout","axon"]}
+```
+
+| 设计任务 | domain | 输入及建模特点 |
+|---|---|---|
+| 自建房、别墅、公寓 | architecture | 逐层墙体、门窗、楼梯、开洞与楼层尺寸 |
+| 住宅室内、外观 | interior、facade | 按房间取景，比较立面候选 |
+| 办公 | office | 工位、显示器、座椅、服务区 |
+| 商铺 | retail | 多层货架、商品、接待台 |
+| 餐厅 | restaurant | 双人桌组、餐具、吊灯、吧台 |
+| 庭院园林 | landscape | 树池、铺地、长凳、水景或廊架 |
+| 展厅展台 | exhibition | 展架、展品、顶部横梁与展台 |
+| 产品 | product | 台灯 lamp、音箱 speaker、瓶器 bottle 或 custom |
+| 独立家具 | furniture | 桌 table、椅 chair、柜 cabinet 或 custom |
+
+非住宅的 size 为宽、深、高，单位毫米。空间为单层矩形概念布置，前左下角为原点，向右、后、上为正。宽深 2 至 60 米，高 2.2 至 12 米。单体三向尺寸各 30 至 10000 毫米。style 可选 natural、industrial、gallery、warm，accent 支持六位十六进制色值。材料和布置仍需按实际项目复核。
+
+空间按 count 和 columns 自动布置，或以 positions 逐个指定中心坐标。需要混合功能时用 modules 代替这三个字段，例如 `[{"kind":"desk","center":[2000,2300]},{"kind":"bench","center":[5200,2200]}]`。内置模块的平面宽深如下，单位毫米。
+
+| desk | shelf | dining | tree | plinth | pond | bench | counter | pergola |
+|---|---|---|---|---|---|---|---|---|
+| 1400×1350 | 1300×650 | 1850×1200 | 1200×1200 | 850×850 | 2200×1500 | 1800×650 | 1800×800 | 2400×2000 |
+
+aisle 默认 800，表示模块间及前后留距，用作试排假设。左右各留 250，后侧按办公、餐厅、商铺、展台、庭院分别预留 1000、1500、1100、600、500。检查仅覆盖模块包围框与尺寸。交通、消防、无障碍、结构、植物生长和制造装配需另行审核。
+
+独立单体可令 kind 为 custom。components 可用于补充已有方案或完整描述单件产品。每个部件有英文或数字名称（字母开头）、材料、形状及六个边界坐标。形状可选 box、cylinder、sphere，后两者沿包围盒缩放。示例为桌面收纳件的形体研究。
+
+```json
+{"domain":"product","project_id":"桌面展示座","size":[200,200,300],"kind":"custom","components":[{"name":"base","shape":"cylinder","material":"metal","bounds":[0,0,0,200,200,40]},{"name":"orb","shape":"sphere","material":"accent","bounds":[10,10,40,190,190,300]}]}
+```
+
+非住宅按需选用 layout（俯视与外包尺寸）、axon（轴测）、hero（主视）、front（正视）、side（侧视）、detail（细节）、night（夜景）。focus 为局部镜头中心 X、Y、Z 及取景跨度。limit 可缩减默认清单，显式指定的视角超限时停止。按 check、plan、run、finish 顺序调用。非住宅的 PDF 仅用于提取参考信息，暂不支持复杂异形图纸的自动还原、工程级曲面或生产加工图。
+
+## 住宅按需选图
+
+从仓库根目录用 `sh start.sh check --project examples/demo` 复核两层案例。楼梯与墙体或楼板相交时，建模前退出 2。有可定位的 PDF 时查看 reports/平面复核建议.pdf。先核对建模假设，确认布局冲突则先修订平面副本，通过复核后再执行 run 和 finish。需要传统 ZIP 时可改用 package，默认只打包精选图，--edit 加最终模型，--pdf 加图册，--full 生成全量工作视角。旧版概念图不代表本次复核结果。户型图中文字体默认使用 macOS 黑体，其他系统请用 AUTODESIGN_FONT 指向本地中文字体。用同一预设复跑。
+
+可选项目根目录 brief.json。默认根据实际楼层、功能区选片。只要每层尺寸图时按层指定 views，例如 {"views":["plan_F1","plan_F2"]}。只做客厅用 {"domain":"interior","rooms":["living"]}。只做外观用 {"domain":"facade"}。可设 floors、limit，超量报错。选图约束作用于交付视角，不删除基础几何。技术数据保留在工作区。布局示意仅供概念交流。
+
+录屏完成后 sh start.sh movie examples/demo 可导出视频，Blender-MCP.mp4 以 24fps 展示完整窗口操作帧，AutoDesign-20s.mp4 是 1920×1080 横屏无字版，16 秒视口实录加 4 秒项目渲染。光标在 Blender 内实时绘制，两版均直接使用录制帧，录制期间请勿重播或更改窗口。
+
+## 可选的手动验证
+
+在解压目录执行。Windows PowerShell 将 `sh start.sh` 换为 `& .\start.ps1`。以下 private 代表自建项目，命令示例中的 autodesign 代表同一启动器。运行项目时请传绝对路径。
 
 ```sh
-python3 scripts/setup_mac.py
+sh start.sh doctor
+sh start.sh check --project examples/demo
+sh start.sh plan --project examples/demo
 ```
 
-安装器分别创建 Python 3.12 与 3.13 环境，编译标注工具，再执行中文 PDF、DWG 往返和 Blender 渲染自检。三项 ready 方可使用全流程。已有环境会保留并停止，请在全新目录重试。SkillPay 已加载根 SKILL.md 时无需重复安装入口。若宿主只支持纯文本或不允许外部命令，无法运行 CAD 和渲染。与本地 Agent 交互时，请核对其数据处理政策。
+## 发行说明
 
-五张效果图示例使用同源模型。透视场外林带为氛围示意，非实测现状。AI 宣传概念图应另列，不能代替模型图。正式提交需人工审核。仅实测 Apple Silicon macOS，未验证其他平台或周期付费云端运行。
+本包为本地源码，未包含 Blender、Python 环境、客户图纸或第三方二进制文件。成果限于概念方案。购买前需了解 PDF 复核需要人工参与，自动检查不覆盖结构、净高和施工合规。使用的 PyMuPDF 提供 AGPL 与商业授权两种路径，商业分发前需确认适用条件，详见 [Artifex](https://artifex.com/licensing/)。third_party/dependencies.lock.yaml 记录本次 macOS 安装的依赖元数据，review 表示待核实。发行前另核对 PyMuPDF Layout、PyMuPDF4LLM 及视频编码器的实际许可。
 
+## 住宅输入
 
-Codex 读取任务书并作设计决策，本地 Python CLI 负责校验、执行和归档。当前适合交付规划和概念景观试作。正式工程与专业合规须独立审核。
+每个项目使用独立目录。仅将原件和数据放在 input/。workspace/ 与 reports/ 由本工具管理，复跑会更新其衍生文件，需保留版本时先使用独立项目目录。不要在同一项目并发运行。
 
-## 保存项目和交付
+- 可直接提供 input/building.json。见 examples/demo/input 与 schemas。坐标以正面左角为原点，毫米，向右为 x，向后为 y，向上为 z。墙以无重叠正交多边形表达，门窗处预留缺口。开口为 [类型,x,y,X,Y]，房间为 [唯一ID,x,y,X,Y]，楼板按 size 矩形扣除 holes。楼梯支持右、后两跑（一个平台）和右、后、左三跑（两个平台）。两跑按各跑踢面数填写 runs，rise 使用层高除以总级数的未取整值。
+- PDF 路径使用 autodesign architecture inspect --project private --input 'input/图纸.pdf'。核对 workspace/design/page*.png、raw.json。提供 review.json，沿用 Building 字段，逐层省略 walls 和 elevation，按页序提供宽深、房间、开口、楼梯与假设。每页一层，目标是深色正交实心墙，按总宽定标，深度偏差超过 5 mm 拒绝，坐标吸附到 10 mm。运行 architecture parse 后查看 overlay*.png。青色为墙，橙色为洞口。扫描图、复杂图框、细线和多户不能直接套用。DXF 仅提取单位和展开块后的 LINE；DWG 无转换器。
+- input/style.json 按示例写配色、依据、模式和选择。参考图由 Codex 目读。模式 bands 为横檐，fins 为角格栅，portal 为门头和上层实墙木饰。depth 为毫米。装修配色和构件库有限。
+- 可选 furniture.json 按房间列出 [类型,x,y,X,Y,高]，可用 bed、cabinet、table、chair、sofa、media、counter、sink、wc、shower、planter。未指定时根据 living、bed、master、bath、kitchen 加可选数字后缀试排。通道和门扇须人工复核。可选 cameras.json 以视角名覆盖 pos、target（米）和 lens（毫米）。
+- 常用命令为 architecture build --stage base、architecture facade preview --all、architecture facade select --variant V02、architecture interior build、architecture compose、architecture render --preset standard、architecture export --formats blend,glb。每条附 --project 目录。run --select-variant V01 仅本次指定，持久选择用 facade select。切换后运行 run 统一更新方案和报告。
+- preview 为 960×640、5 采样，standard 为 长边 2560、7 采样，high 为 3840×2560、48 采样。high 尚未实测。用同一 --preset 运行 run、resume、repair、package。候选保持预览。高档检查剩余空间，进程限时一小时。缺 Blender 时检查 BLENDER，Metal 初始化失败需在允许访问图形设备的本机环境运行。详细日志见 workspace/blender.log。
 
-新任务运行 `autodesign begin`，默认在用户文档目录下建立 `AutoDesign/设计-日期-随机编号/`。可用 `begin --project 父目录` 自选位置。其余指令的 `--project` 传返回的完整 project 路径。已有项目直接续作。禁止将工具安装目录用作项目。
+## 结果
 
-项目中 input 是原件副本，workspace 是过程文件，reports 是核验记录，output 是通过后按合同归档的文件。运行 `autodesign finish --project 项目路径` 会重新核验，并返回可单独拷走的 delivery 文件夹。其位置是项目内的 `交付成果/正式交付-版本号/` 或 `交付成果/待复核-版本号/`，内含设计文件、报告和清单，正式版另含提交文件。报告中的证据路径相对于原项目。失败任务会阻止导出。待复核仍返回 5 或 6，不可正式提交。只保留成果不支持续作，需续作时保存整个项目。工具不会自动删除工作区。
+reports/contract.json 列出视图。workspace 下有 design、models、renders、white、candidates、proposal.pdf。validate 对照上次完整运行，重开模型并检查原件、尺寸、投影、图像及嵌图页。resume 和 repair 按模型指纹与逐图哈希补跑，异常退出可从已登记的场景恢复。package 生成 reports/精选概念稿.zip，按私有资料管理。图像或模型失败不打包。BLOCKED、NEEDS_REVIEW 均不进入正式 output。
 
-## 在 Codex 使用
+## 前台建模与 MCP 实录
 
-安装完成后，保留工具目录及虚拟环境，在新的作业目录放置 input/，仅放本次原件。打开新的 Codex 会话，输入
-
-```text
-$auto-design plan 读取 input 下的任务书和底图，先列出交付清单、来源、数量、格式和能力缺口。
-```
-
-确认后可输入 `$auto-design run`。check 只检查环境与资料，stage cad/render/board 分阶段执行，resume 续跑，repair 处理失效或失败项，validate 重验已有成果。不要把整个工具目录当作业目录。CLI 无独立模型，直接执行 run 需要已核对的合同与 agent 提交结果。
-
-## 安装和卸载
-
-从源码目录执行。macOS/Linux 用 python3，Windows 用 py -3 或 python。安装 uv，确保可用 Python 3.12。安装器通过符号链接发现 Skill，Windows 需具备创建符号链接的权限。CLI 依赖可编辑安装及仓库内的资源，移动仓库前先卸载入口。
+先用 run 生成 workspace/planned.json。前台模式读取这个已生成的几何计划，独立创建可编辑网格与时间轴，不覆盖正式工程。启动器已包含前台与录制依赖。
 
 ```sh
-uv sync --locked --python 3.12
-python3 scripts/install.py --dry-run
-python3 scripts/install.py --scope global
-# 仅项目安装可改用
-python3 scripts/install.py --scope project --project /path/to/assignment
-# 更新源码和锁文件后执行
-python3 scripts/install.py --upgrade
-# 仅移除本工具的同目标入口，保留用户数据与软件依赖
-python3 scripts/install.py --uninstall
+autodesign live start --project private
+autodesign live pause --project private
+autodesign live resume --project private
+autodesign live status --project private
+autodesign live replay --project private
+autodesign live record --project private
 ```
 
-macOS 可用 brew install libredwg。Linux/Windows 从 GNU LibreDWG 获取兼容的 dwg2dxf 和 dxf2dwg 并放入 PATH。可选 Blender 使用 PATH 中的 blender，或本项目专用 bpy，后者优先。以下是当前 Mac 实测方式，Windows 将 bin/python 换成 Scripts/python.exe。没有相应 wheel 时使用 Blender 可执行程序。两个后端缺失时仍可制作清单。
+CLI 用官方 SDK 启动本地 stdio MCP 服务并调用 blender_draw，再通过项目内 JSON 指令与 Blender 主线程定时器通信。没有网络监听或任意脚本执行接口。也可让 MCP 客户端以 .venv/bin/python -m autodesign.live 项目绝对路径 启动，工作目录为本仓库。未改动全局 MCP 配置。
 
-```sh
-uv venv .bpy --python 3.13
-uv pip install --python .bpy/bin/python --only-binary :all: -r requirements-blender.txt
-```
+窗口左上方显示阶段和进度，Pause、Resume、Replay 控制时间轴。黑色白边箭头光标沿构件投影位置移动，按任务最多 15 条，错开起停，靠近时收缩避让。光标是操作轨迹可视化，模型按顺序生成。status 的 count/total 表示构件进度，captured/samples 表示取帧进度，小任务每个构件可有多帧。完成后可拖动时间轴，游标跟随自动播放。record 会新开窗口，逐步保存 Blender 窗口 PNG 和 cursor.jsonl 到 workspace/live/takes/独立编号，等待 status 显示 complete 再使用素材。录制中避免缩放窗口、切换工作区或重播。关闭该 Blender 窗口即可停止。场景是概念过程演示，渲染与交付请使用 models/house.blend。
 
-## CLI 复现
+## 许可证
 
-在仓库根执行，Windows 用 .venv/Scripts/autodesign.exe。每个指令都接受 --project。作业目录内 workspace、reports 由工具管理，首次拒绝非空冲突。不要在其中手工替换生成文件。新旧项目分开保存，保留 input 原文件与输出历史。
-
-```sh
-A=.venv/bin/autodesign
-P=/path/to/assignment
-$A init --project "$P"
-$A check --project "$P"
-# 查看 workspace/evidence，按 schemas/contract.json 填写 workspace/contract.json
-$A contract validate --project "$P"
-$A plan --project "$P"
-$A task ready --project "$P"
-# 以下步骤需要有依据的场地与设计，示例任务 ID 要按实际合同替换
-$A task record --project "$P" --id DESIGN --result workspace/draft.json
-$A task record --project "$P" --id desc --result workspace/说明.txt
-$A task run --project "$P" --id cad
-$A run --project "$P"
-$A status --project "$P"
-$A validate --project "$P"
-$A package --project "$P"
-```
-
-task ID 区分大小写。合同来源取 inventory 的 file、sha256、type，全部原件都要列入。每个 requirement 对应验收规则，deliverable 引用两者。子图用 contains，格式任选用 formats.allowed 和 target。图件 pages 用从 1 开始的页号，单值给整组，多个值逐张分配。board 项 dimensions 填 A0，board_pdf 文件项数量为 1 或与页数一致。每个 file 项按目标数量给出不含目录的 filenames。图层使用 ASCII ID，中文可以放名称、说明及文件名。景观设计以实际 CAD 直线闭合 LWPOLYLINE 句柄为准，坐标按原点等比例换算为米，详见 [IR schema](schemas/design.json) 和 [合成用例](tests/test_tool.py)。
-
-审定时逐项阅读 reports/validation.json、预览与原件。仅收到明确的复核结论后，在 workspace/review.json 记录当前 fingerprint、reviewer 和 evidence 对象，键为每个规则 ID，值为实际观察和依据位置。复核文件是本地自述记录，不提供身份认证。原件、产物或合同有变需重新核对。validate 和 package 返回 0 表示 PASS，2 输入异常，3 阻塞，5 部分完成，6 待复核。run 命令成功只表示调度完成。通过后归档到 output/指纹前16位，检查报告留在 reports。可用 CLI registry 查看能力。
-
-## 架构和扩展
-
-- 主入口负责调度，按阶段读取十份指南（源码为 SKILL.md，SkillPay 包为 GUIDE.md）。注册表位于 capabilities/*.json，按领域、subtype 与目标格式匹配。新增领域可复用同名操作，复制对应 manifest 对象，换唯一 id、domain 和 skill_path，保持 handler 和兼容 subtype，再用两份不同样本验证。未知类型保留为能力缺口。
-- src/autodesign/models.py 定义合同和 IR。io.py 管证据、底图与几何，plan.py 生成清单和依赖图，runner.py 管锁内执行、状态失效、验收与打包，art.py 管技术文件输出及重开，scene.py 在独立 Blender 进程执行。新操作需登记白名单、实现后端及独立校验、增加负向样例。manifest 不允许 shell。
-- 运行日志在 workspace/logs/events.jsonl。状态写入使用临时文件替换。输入变化时必须重新核对合同，重新 record 受影响的 agent 成果。自动重试仅限临时执行错误，确定性输入问题需要实际修正。
-- [依赖、来源与许可](docs/DEPENDENCIES.md)。全局安装只链接主入口，不向远程服务上传图纸。
-
-## DWG 与验收
-
-本地需提供 dwg2dxf、dwgread、dxf2dwg。LibreDWG 0.15 存在线性标注角度错位风险。安装匹配的开发头文件和 C 编译器后，用 .venv/bin/python scripts/build_dimensions.py 构建本机辅助程序，必要时设置 LIBREDWG_PREFIX 与 SDKROOT。模型空间的单栏 MTEXT 在转换副本去掉冗余栏属性，多栏保持阻塞。若 DXF 缺少匿名标注块，从原 DWG JSON 恢复受支持的线、点、填充和文字并保留实体句柄。遇到未知类型或冲突中止。
-
-用 .venv/bin/python scripts/audit_dwg.py 原图.dwg 结果.dwg 对照模型与标注块。非模型数量减少或选定字段改变均会返回 5。此检查未覆盖全部应用扩展、代理对象和显示属性，正式交付仍须原生复核。草稿可运行 .venv/bin/python scripts/draft.py 作业目录 打包，包含私有图纸，不可用于分发工具。
-
-## 分发
-
-在干净源码目录执行 .venv/bin/python scripts/bundle.py，生成 auto-design-source.zip。打包脚本仅选择工具相关源码、锁文件、技能、说明、模式和合成测试。根入口供直接解压使用，安装器在分发版链接根目录，在开发版链接 skills/auto-design。工具依赖本地 Python 和外部程序，未验证任何特定商城的执行环境。分发遵循 [开源许可说明](docs/NOTICE.md)。
-
-## 分层展板
-
-使用 `autodesign finish --psd --project 项目路径` 对每份单页竖向 A0 PDF 附加一份同名分层 PSD，需另外预留每页约 300 MB。输出为 144 dpi、8 位 RGB 像素图层，题头、页脚与每个图件可单独移动替换。分图小标题在底版上。文字、线条在 PSD 内栅格化，保留矢量 PDF、SVG 和说明文本用于修改。仅作为额外导出，未改变合同任务计数与审批要求。未验证原生 Photoshop 和印刷打样。
+项目源码采用 [MIT 许可证](LICENSE)。Blender 和第三方依赖遵循各自的许可证。

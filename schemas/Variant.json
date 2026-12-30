@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "enum": [
+        "V01",
+        "V02",
+        "V03"
+      ],
+      "title": "Id",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "bands",
+        "fins",
+        "portal"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "depth": {
+      "maximum": 600,
+      "minimum": 80,
+      "title": "Depth",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "mode",
+    "depth"
+  ],
+  "title": "Variant",
+  "type": "object"
+}

@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "V01",
+            "V02",
+            "V03"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "bands",
+            "fins",
+            "portal"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "depth": {
+          "maximum": 600,
+          "minimum": 80,
+          "title": "Depth",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "mode",
+        "depth"
+      ],
+      "title": "Variant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "style_label": {
+      "title": "Style Label",
+      "type": "string"
+    },
+    "interior": {
+      "title": "Interior",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "wall": {
+      "pattern": "^[0-9A-Fa-f]{6}$",
+      "title": "Wall",
+      "type": "string"
+    },
+    "accent": {
+      "pattern": "^[0-9A-Fa-f]{6}$",
+      "title": "Accent",
+      "type": "string"
+    },
+    "trim": {
+      "pattern": "^[0-9A-Fa-f]{6}$",
+      "title": "Trim",
+      "type": "string"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/Variant"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Variants",
+      "type": "array"
+    },
+    "selected": {
+      "title": "Selected",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "style_label",
+    "interior",
+    "source",
+    "wall",
+    "accent",
+    "trim",
+    "variants",
+    "selected",
+    "reason"
+  ],
+  "title": "Style",
+  "type": "object"
+}
