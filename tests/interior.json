@@ -1,0 +1,292 @@
+{
+  "acceptance_rules": [
+    {
+      "expected": "交一份 PDF 或 AI 作品集",
+      "id": "V0",
+      "method": "人工核验",
+      "requirement_id": "R0",
+      "severity": "required"
+    },
+    {
+      "expected": "至少两张室内透视",
+      "id": "V1",
+      "method": "人工核验",
+      "requirement_id": "R1",
+      "severity": "required"
+    },
+    {
+      "expected": "其中一张为夜景",
+      "id": "V2",
+      "method": "人工核验",
+      "requirement_id": "R2",
+      "severity": "required"
+    },
+    {
+      "expected": "须含材料说明",
+      "id": "V3",
+      "method": "人工核验",
+      "requirement_id": "R3",
+      "severity": "required"
+    },
+    {
+      "expected": "页数不限",
+      "id": "V4",
+      "method": "人工核验",
+      "requirement_id": "R4",
+      "severity": "required"
+    }
+  ],
+  "assumptions": [
+    "选 PDF，仅制作两张透视，含一张夜景。材料说明嵌入作品集。"
+  ],
+  "deliverables": [
+    {
+      "dimensions": null,
+      "filenames": [],
+      "formats": {
+        "allowed": [
+          "pdf",
+          "ai"
+        ],
+        "source": "explicit",
+        "target": "pdf"
+      },
+      "id": "portfolio",
+      "kind": "file",
+      "min_chars": 0,
+      "name": "室内作品集",
+      "pages": [],
+      "quantity": {
+        "max": 1,
+        "min": 1,
+        "source": "explicit",
+        "target": 1
+      },
+      "required": true,
+      "requirements": [
+        "R0",
+        "R4"
+      ],
+      "subtype": "portfolio",
+      "target_source": "inferred",
+      "validation_rule_ids": [
+        "V0",
+        "V4"
+      ],
+      "views": []
+    },
+    {
+      "dimensions": null,
+      "filenames": [],
+      "formats": {
+        "allowed": [],
+        "source": "inferred",
+        "target": "png"
+      },
+      "id": "perspective",
+      "kind": "drawing",
+      "min_chars": 0,
+      "name": "室内透视",
+      "pages": [],
+      "quantity": {
+        "max": null,
+        "min": 2,
+        "source": "explicit",
+        "target": 2
+      },
+      "required": true,
+      "requirements": [
+        "R1"
+      ],
+      "subtype": "perspective",
+      "target_source": "inferred",
+      "validation_rule_ids": [
+        "V1"
+      ],
+      "views": []
+    },
+    {
+      "dimensions": null,
+      "filenames": [],
+      "formats": {
+        "allowed": [],
+        "source": "inferred",
+        "target": "png"
+      },
+      "id": "night",
+      "kind": "drawing",
+      "min_chars": 0,
+      "name": "夜景",
+      "pages": [],
+      "quantity": {
+        "max": null,
+        "min": 1,
+        "source": "explicit",
+        "target": 1
+      },
+      "required": true,
+      "requirements": [
+        "R2"
+      ],
+      "subtype": "night",
+      "target_source": "inferred",
+      "validation_rule_ids": [
+        "V2"
+      ],
+      "views": []
+    },
+    {
+      "dimensions": null,
+      "filenames": [],
+      "formats": {
+        "allowed": [],
+        "source": "inferred",
+        "target": "txt"
+      },
+      "id": "description",
+      "kind": "text",
+      "min_chars": 0,
+      "name": "材料说明",
+      "pages": [],
+      "quantity": {
+        "max": null,
+        "min": null,
+        "source": "explicit",
+        "target": 1
+      },
+      "required": true,
+      "requirements": [
+        "R3"
+      ],
+      "subtype": "description",
+      "target_source": "inferred",
+      "validation_rule_ids": [
+        "V3"
+      ],
+      "views": []
+    }
+  ],
+  "project": {
+    "area": null,
+    "constraints": [
+      "页数不限"
+    ],
+    "domain": "interior",
+    "theme": "室内作品集",
+    "units": null
+  },
+  "project_id": "interior",
+  "relations": [
+    {
+      "child": "perspective",
+      "parent": "portfolio",
+      "type": "embedded_in"
+    },
+    {
+      "child": "description",
+      "parent": "portfolio",
+      "type": "embedded_in"
+    },
+    {
+      "child": "night",
+      "parent": "perspective",
+      "type": "contains"
+    }
+  ],
+  "requirements": [
+    {
+      "confidence": 1.0,
+      "file": "input/作业.md",
+      "id": "R0",
+      "locator": "第一行",
+      "quote": "交一份 PDF 或 AI 作品集",
+      "required": true,
+      "source": "explicit",
+      "text": "交一份 PDF 或 AI 作品集",
+      "uncertainty": null
+    },
+    {
+      "confidence": 1.0,
+      "file": "input/作业.md",
+      "id": "R1",
+      "locator": "第一行",
+      "quote": "至少两张室内透视",
+      "required": true,
+      "source": "explicit",
+      "text": "至少两张室内透视",
+      "uncertainty": null
+    },
+    {
+      "confidence": 1.0,
+      "file": "input/作业.md",
+      "id": "R2",
+      "locator": "第一行",
+      "quote": "其中一张为夜景",
+      "required": true,
+      "source": "explicit",
+      "text": "其中一张为夜景",
+      "uncertainty": null
+    },
+    {
+      "confidence": 1.0,
+      "file": "input/作业.md",
+      "id": "R3",
+      "locator": "第一行",
+      "quote": "须含材料说明",
+      "required": true,
+      "source": "explicit",
+      "text": "须含材料说明",
+      "uncertainty": null
+    },
+    {
+      "confidence": 1.0,
+      "file": "input/作业.md",
+      "id": "R4",
+      "locator": "第一行",
+      "quote": "页数不限",
+      "required": true,
+      "source": "explicit",
+      "text": "页数不限",
+      "uncertainty": null
+    }
+  ],
+  "revision": 1,
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "file": "input/作业.md",
+      "sha256": "c59a7c552a7b653119162670ed2fc9833ba8cb2a287050894c232ab5ef38213d",
+      "type": "md"
+    }
+  ],
+  "totals": {
+    "drawing": {
+      "exact": null,
+      "max": null,
+      "min": 2,
+      "target": 2,
+      "unknown": [
+        "perspective"
+      ]
+    },
+    "file": {
+      "exact": 1,
+      "max": 1,
+      "min": 1,
+      "target": 1,
+      "unknown": []
+    },
+    "text": {
+      "exact": null,
+      "max": null,
+      "min": null,
+      "target": 1,
+      "unknown": [
+        "description"
+      ]
+    }
+  },
+  "unresolved": [
+    "未提供正式命名与室内设计基础资料"
+  ]
+}

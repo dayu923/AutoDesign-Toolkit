@@ -1,0 +1,241 @@
+[
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "design",
+    "domain": "landscape",
+    "provides": [
+      "design"
+    ],
+    "requires": [
+      "base"
+    ],
+    "skill_path": "skills/landscape-design/SKILL.md",
+    "handler": "agent",
+    "backends": [
+      "shapely"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "shapely",
+    "output_schema": "json",
+    "validators": [
+      "reopen_json"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "cad",
+    "domain": "landscape",
+    "provides": [
+      "cad"
+    ],
+    "requires": [
+      "design"
+    ],
+    "skill_path": "skills/cad-drafting/SKILL.md",
+    "handler": "cli:cad",
+    "backends": [
+      "ezdxf"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "ezdxf",
+    "output_schema": "dxf",
+    "validators": [
+      "reopen_dxf"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "dwg",
+    "domain": "landscape",
+    "provides": [
+      "cad"
+    ],
+    "requires": [
+      "design"
+    ],
+    "skill_path": "skills/cad-io/SKILL.md",
+    "handler": "cli:dwg",
+    "backends": [
+      "libredwg"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "libredwg",
+    "output_schema": "dwg",
+    "validators": [
+      "reopen_dwg"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "vector",
+    "domain": "landscape",
+    "provides": [
+      "plan",
+      "traffic",
+      "zoning",
+      "green",
+      "paving",
+      "lighting",
+      "sight",
+      "sunwind",
+      "elevation_data",
+      "detail",
+      "context0",
+      "context1",
+      "context2",
+      "context3",
+      "planting",
+      "ecology",
+      "human"
+    ],
+    "requires": [
+      "design"
+    ],
+    "skill_path": "skills/spatial-analysis/SKILL.md",
+    "handler": "cli:vector",
+    "backends": [
+      "pymupdf"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "pymupdf",
+    "output_schema": "svg",
+    "validators": [
+      "reopen_svg"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "scene",
+    "domain": "landscape",
+    "provides": [
+      "scene"
+    ],
+    "requires": [
+      "design"
+    ],
+    "skill_path": "skills/scene-generation/SKILL.md",
+    "handler": "cli:scene",
+    "backends": [
+      "blender"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "blender",
+    "output_schema": "blend",
+    "validators": [
+      "reopen_blend"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "render",
+    "domain": "landscape",
+    "provides": [
+      "perspective",
+      "elevation"
+    ],
+    "requires": [
+      "scene"
+    ],
+    "skill_path": "skills/render-generation/SKILL.md",
+    "handler": "cli:render",
+    "backends": [
+      "blender"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "blender",
+    "output_schema": "png",
+    "validators": [
+      "reopen_png"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "board",
+    "domain": "common",
+    "provides": [
+      "board_pdf"
+    ],
+    "requires": [
+      "layout"
+    ],
+    "skill_path": "skills/board-layout/SKILL.md",
+    "handler": "cli:board",
+    "backends": [
+      "pymupdf"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "pymupdf",
+    "output_schema": "pdf",
+    "validators": [
+      "reopen_pdf"
+    ],
+    "license": "local"
+  },
+  {
+    "schema_version": "1.0",
+    "version": "0.1.0",
+    "id": "text",
+    "domain": "common",
+    "provides": [
+      "description"
+    ],
+    "requires": [],
+    "skill_path": "skills/task-parser/SKILL.md",
+    "handler": "agent",
+    "backends": [
+      "python"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux",
+      "Windows"
+    ],
+    "healthcheck": "python",
+    "output_schema": "txt",
+    "validators": [
+      "reopen_txt"
+    ],
+    "license": "local"
+  }
+]

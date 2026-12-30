@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "geometry": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Geometry",
+          "type": "array"
+        },
+        "height": {
+          "default": 0.1,
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "layer": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Layer",
+          "type": "string"
+        },
+        "material_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Properties",
+          "type": "object"
+        },
+        "radius": {
+          "default": 0.5,
+          "exclusiveMinimum": 0,
+          "title": "Radius",
+          "type": "number"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "stable_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Stable Id",
+          "type": "string"
+        },
+        "status": {
+          "default": "proposed",
+          "enum": [
+            "existing",
+            "proposed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "path",
+            "plant",
+            "zone",
+            "light",
+            "seat",
+            "structure",
+            "paving"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stable_id",
+        "type",
+        "geometry",
+        "layer",
+        "material_id",
+        "source"
+      ],
+      "title": "Entity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_notes": {
+      "default": {},
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_-]{0,63}$": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Analysis Notes",
+      "type": "object"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "boundary_handle": {
+      "minLength": 1,
+      "title": "Boundary Handle",
+      "type": "string"
+    },
+    "coordinate_system": {
+      "const": "local",
+      "title": "Coordinate System",
+      "type": "string"
+    },
+    "design_entities": {
+      "items": {
+        "$ref": "#/$defs/Entity"
+      },
+      "minItems": 1,
+      "title": "Design Entities",
+      "type": "array"
+    },
+    "elevations": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Elevations",
+      "type": "array"
+    },
+    "existing_features": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Existing Features",
+      "type": "array"
+    },
+    "materials": {
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_-]{0,63}$": {
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "type": "string"
+        }
+      },
+      "title": "Materials",
+      "type": "object"
+    },
+    "north": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "North"
+    },
+    "plant_specs": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Plant Specs",
+      "type": "object"
+    },
+    "project_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "provenance": {
+      "minLength": 1,
+      "title": "Provenance",
+      "type": "string"
+    },
+    "revision": {
+      "exclusiveMinimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "site_boundary": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "minItems": 3,
+      "title": "Site Boundary",
+      "type": "array"
+    },
+    "source_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "source_to_design_transform": {
+      "exclusiveMinimum": 0,
+      "title": "Source To Design Transform",
+      "type": "number"
+    },
+    "units": {
+      "const": "m",
+      "title": "Units",
+      "type": "string"
+    },
+    "views": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Views",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "revision",
+    "units",
+    "coordinate_system",
+    "source_hash",
+    "boundary_handle",
+    "site_boundary",
+    "source_to_design_transform",
+    "design_entities",
+    "materials",
+    "assumptions",
+    "provenance"
+  ],
+  "title": "Design",
+  "type": "object"
+}
